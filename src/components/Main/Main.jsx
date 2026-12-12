@@ -3,6 +3,7 @@ import Popup from "../Popup/Popup";
 import NewCard from "../NewCard/NewCard";
 import EditProfile from "../EditProfile/EditProfile";
 import EditAvatar from "../EditAvatar/EditAvatar";
+import avatarImage from "../../../images/avatar.jpg";
 
 function Main() {
   const [popup, setPopup] = useState(null);
@@ -38,7 +39,7 @@ function Main() {
       <section className="profile page__section">
         <img
           className="profile__image"
-          src="./images/avatar.jpg"
+          src={avatarImage}
           alt="Avatar"
         />
 
