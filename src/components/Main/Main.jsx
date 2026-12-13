@@ -3,6 +3,8 @@ import Popup from "../Popup/Popup";
 import NewCard from "../NewCard/NewCard";
 import EditProfile from "../EditProfile/EditProfile";
 import EditAvatar from "../EditAvatar/EditAvatar";
+import Card from "../Card/Card";
+import ImagePopup from "../ImagePopup/ImagePopup";
 import avatarImage from "../../../images/avatar.jpg";
 
 function Main() {
@@ -34,6 +36,22 @@ function Main() {
     setPopup(null);
   }
 
+  const cards = [
+  {
+    _id: "1",
+    name: "Vale do Yosemite",
+    link: "https://images.unsplash.com/photo-1",
+    isLiked: false,
+  },
+  {
+    _id: "2",
+    name: "Lago Louise",
+    link: "https://images.unsplash.com/photo-2",
+    isLiked: true,
+  },
+];
+
+
   return (
     <main className="content">
       <section className="profile page__section">
@@ -41,6 +59,7 @@ function Main() {
           className="profile__image"
           src={avatarImage}
           alt="Avatar"
+          onClick={() => handleOpenPopup(editAvatarPopup)}
         />
 
         <div className="profile__info">
@@ -64,27 +83,11 @@ function Main() {
         ></button>
       </section>
 
-      <section className="cards page__section">
+       <section className="cards page__section">
         <ul className="cards__list">
-          <li className="card">
-            <img className="card__image" src="" alt="" />
-
-            <button
-              aria-label="Excluir cartão"
-              className="card__delete-button"
-              type="button"
-            ></button>
-
-            <div className="card__description">
-              <h2 className="card__title"></h2>
-
-              <button
-                aria-label="Botão de curtir"
-                className="card__like-button"
-                type="button"
-              ></button>
-            </div>
-          </li>
+          {cards.map((card) => (
+            <Card card={card} key={card._id} />
+          ))}
         </ul>
       </section>
 
