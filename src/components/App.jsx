@@ -4,15 +4,13 @@ import Footer from "./Footer/Footer.jsx";
 
 function App() {
   return (
-    <>
     <div className="page">
       <div className="page__content">
-      <Header />
-      <Main />
-      <Footer />
+        <Header />
+        <Main />
+        <Footer />
       </div>
     </div>
-    </>
   );
 }
 

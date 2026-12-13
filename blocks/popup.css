@@ -138,8 +138,9 @@
 
 @media screen and (max-width: 544px) {
   .popup {
-    bottom: 112px;
+    bottom: 0;
   }
+
 
   .popup__button {
     font-size: 14px;

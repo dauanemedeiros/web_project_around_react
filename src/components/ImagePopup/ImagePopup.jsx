@@ -1,15 +1,28 @@
-function ImagePopup({ name, link, onClose}) {
+function ImagePopup({ name, link, onClose }) {
   return (
-    <div className="popup popup_is-opened">
-        <div className="popup__content">
-        <img src={link} alt={name} className="popup__image" />
-        </div>
+    <div
+      className="popup popup_opened"
+      onClick={onClose}
+    >
+      <div
+        className="popup__container popup__container_image"
+        onClick={(event) => event.stopPropagation()}
+      >
         <button
-          aria-label="Fechar"
+          aria-label="Fechar imagem"
           className="popup__close"
           type="button"
           onClick={onClose}
         ></button>
+
+        <img
+          className="popup__image"
+          src={link}
+          alt={name}
+        />
+
+        <p className="popup__caption">{name}</p>
+      </div>
     </div>
   );
 }

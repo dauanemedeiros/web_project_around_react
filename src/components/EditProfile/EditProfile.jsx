@@ -1,42 +1,62 @@
-export default function EditProfile() {
+import { useState } from "react";
+
+function EditProfile({ currentUser, onUpdateUser }) {
+  const [name, setName] = useState(currentUser.name);
+  const [description, setDescription] = useState(
+    currentUser.description
+  );
+
+  function handleNameChange(event) {
+    setName(event.target.value);
+  }
+
+  function handleDescriptionChange(event) {
+    setDescription(event.target.value);
+  }
+
+  function handleSubmit(event) {
+    event.preventDefault();
+
+    onUpdateUser({
+      name,
+      description,
+    });
+  }
+
   return (
-    <form
-      className="popup__form"
-      name="profile-form"
-      id="edit-profile-form"
-      noValidate
-    >
-      <label className="popup__field">
-        <input
-          className="popup__input popup__input_type_name"
-          id="profile-name"
-          maxLength="40"
-          minLength="2"
-          name="name"
-          placeholder="Nome"
-          required
-          type="text"
-        />
-        <span className="popup__error" id="profile-name-error"></span>
-      </label>
+    <form className="popup__form" onSubmit={handleSubmit}>
+      <input
+        className="popup__input"
+        type="text"
+        name="name"
+        placeholder="Nome"
+        value={name}
+        onChange={handleNameChange}
+        required
+        minLength="2"
+        maxLength="40"
+      />
 
-      <label className="popup__field">
-        <input
-          className="popup__input popup__input_type_description"
-          id="profile-description"
-          maxLength="200"
-          minLength="2"
-          name="description"
-          placeholder="Sobre mim"
-          required
-          type="text"
-        />
-        <span className="popup__error" id="profile-description-error"></span>
-      </label>
+      <input
+        className="popup__input"
+        type="text"
+        name="description"
+        placeholder="Sobre mim"
+        value={description}
+        onChange={handleDescriptionChange}
+        required
+        minLength="2"
+        maxLength="200"
+      />
 
-      <button className="button popup__button" type="submit">
+      <button
+        className="popup__button"
+        type="submit"
+      >
         Salvar
       </button>
     </form>
   );
 }
+
+export default EditProfile;

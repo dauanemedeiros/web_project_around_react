@@ -1,40 +1,61 @@
-export default function NewCard() {
+import { useState } from "react";
+
+function NewCard({ onAddCard }) {
+  const [name, setName] = useState("");
+  const [link, setLink] = useState("");
+
+  function handleNameChange(event) {
+    setName(event.target.value);
+  }
+
+  function handleLinkChange(event) {
+    setLink(event.target.value);
+  }
+
+  function handleSubmit(event) {
+    event.preventDefault();
+
+    onAddCard({
+      name,
+      link,
+    });
+
+    setName("");
+    setLink("");
+  }
+
   return (
-    <form
-      className="popup__form"
-      name="card-form"
-      id="new-card-form"
-      noValidate
-    >
-      <label className="popup__field">
-        <input
-          className="popup__input popup__input_type_card-name"
-          id="card-name"
-          maxLength="30"
-          minLength="1"
-          name="card-name"
-          placeholder="Title"
-          required
-          type="text"
-        />
-        <span className="popup__error" id="card-name-error"></span>
-      </label>
+    <form className="popup__form" onSubmit={handleSubmit}>
+      <input
+        className="popup__input"
+        type="text"
+        name="name"
+        placeholder="Título"
+        value={name}
+        onChange={handleNameChange}
+        required
+        minLength="2"
+        maxLength="30"
+      />
 
-      <label className="popup__field">
-        <input
-          className="popup__input popup__input_type_url"
-          id="card-link"
-          name="link"
-          placeholder="Image link"
-          required
-          type="url"
-        />
-        <span className="popup__error" id="card-link-error"></span>
-      </label>
+      <input
+        className="popup__input"
+        type="url"
+        name="link"
+        placeholder="Link da imagem"
+        value={link}
+        onChange={handleLinkChange}
+        required
+      />
 
-      <button className="button popup__button" type="submit">
-        Salvar
+      <button
+        className="popup__button"
+        type="submit"
+      >
+        Criar
       </button>
     </form>
   );
 }
+
+export default NewCard;

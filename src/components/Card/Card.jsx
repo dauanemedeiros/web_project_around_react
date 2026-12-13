@@ -1,33 +1,34 @@
-export default function Card(props) {
-  const { name, link, isLiked } = props.card;
-
+function Card({ card, onCardLike, onCardDelete, onCardClick }) {
   return (
     <li className="card">
       <img
         className="card__image"
-        src={link}
-        alt={name}
+        src={card.link}
+        alt={card.name}
+        onClick={() => onCardClick(card)}
       />
 
       <button
-        aria-label="Delete card"
+        aria-label="Excluir cartão"
         className="card__delete-button"
         type="button"
-      />
+        onClick={() => onCardDelete(card)}
+      ></button>
 
       <div className="card__description">
-        <h2 className="card__title">
-          {name}
-        </h2>
+        <h2 className="card__title">{card.name}</h2>
 
         <button
-          aria-label="Like card"
-          type="button"
+          aria-label="Botão de curtir"
           className={`card__like-button ${
-            isLiked ? "card__like-button_is-active" : ""
+            card.isLiked ? "card__like-button_is-active" : ""
           }`}
-        />
+          type="button"
+          onClick={() => onCardLike(card._id)}
+        ></button>
       </div>
     </li>
   );
 }
+
+export default Card;

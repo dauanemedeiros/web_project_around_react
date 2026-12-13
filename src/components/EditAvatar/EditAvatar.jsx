@@ -1,26 +1,39 @@
-export default function EditAvatar() {
-  return (
-    <form
-      className="popup__form"
-      name="avatar-form"
-      id="edit-avatar-form"
-      noValidate
-    >
-      <label className="popup__field">
-        <input
-          className="popup__input popup__input_type_url"
-          id="avatar-link"
-          name="avatar"
-          placeholder="Link da imagem"
-          required
-          type="url"
-        />
-        <span className="popup__error" id="avatar-link-error"></span>
-      </label>
+import { useState } from "react";
 
-      <button className="button popup__button" type="submit">
+function EditAvatar({ onUpdateAvatar }) {
+  const [avatarLink, setAvatarLink] = useState("");
+
+  function handleAvatarChange(event) {
+    setAvatarLink(event.target.value);
+  }
+
+  function handleSubmit(event) {
+    event.preventDefault();
+
+    onUpdateAvatar(avatarLink);
+    setAvatarLink("");
+  }
+
+  return (
+    <form className="popup__form" onSubmit={handleSubmit}>
+      <input
+        className="popup__input"
+        type="url"
+        name="avatar"
+        placeholder="Link da nova foto"
+        value={avatarLink}
+        onChange={handleAvatarChange}
+        required
+      />
+
+      <button
+        className="popup__button"
+        type="submit"
+      >
         Salvar
       </button>
     </form>
   );
 }
+
+export default EditAvatar;

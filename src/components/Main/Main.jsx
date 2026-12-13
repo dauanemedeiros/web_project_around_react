@@ -5,65 +5,157 @@ import EditProfile from "../EditProfile/EditProfile";
 import EditAvatar from "../EditAvatar/EditAvatar";
 import Card from "../Card/Card";
 import ImagePopup from "../ImagePopup/ImagePopup";
+import RemoveCard from "../RemoveCard/RemoveCard";
 import avatarImage from "../../../images/avatar.jpg";
 
 function Main() {
-  const [popup, setPopup] = useState(null);
+  // Dados do perfil
+  const [currentUser, setCurrentUser] = useState({
+    name: "Jacques Cousteau",
+    description: "Explorador",
+  });
 
-  // Configurações dos pop-ups
+  const [avatar, setAvatar] = useState(avatarImage);
+
+  // Lista de cartões
+  const [cards, setCards] = useState([
+    {
+      _id: "1",
+      name: "Vale do Yosemite",
+      link: "https://images.unsplash.com/photo-1472396961693-142e6e269027",
+      isLiked: false,
+    },
+    {
+      _id: "2",
+      name: "Lago Louise",
+      link: "https://images.unsplash.com/photo-1501785888041-af3ef285b470",
+      isLiked: false,
+    },
+    {
+      _id: "3",
+      name: "Montanhas",
+      link: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b",
+      isLiked: false,
+    },
+  ]);
+
+  // Controle dos pop-ups
+  const [popup, setPopup] = useState(null);
+  const [selectedCard, setSelectedCard] = useState(null);
+  const [selectedImage, setSelectedImage] = useState(null);
+
+  // Abrir e fechar pop-ups
+  function handleOpenPopup(popupData) {
+    setPopup(popupData);
+  }
+
+  function handleClosePopup() {
+    setPopup(null);
+    setSelectedCard(null);
+    setSelectedImage(null);
+  }
+
+  // Atualizar perfil
+  function handleUpdateUser(userData) {
+    setCurrentUser(userData);
+    handleClosePopup();
+  }
+
+  // Atualizar avatar
+  function handleUpdateAvatar(avatarLink) {
+    setAvatar(avatarLink);
+    handleClosePopup();
+  }
+
+  // Adicionar cartão
+  function handleAddCard(cardData) {
+    const newCard = {
+      ...cardData,
+      _id: Date.now().toString(),
+      isLiked: false,
+    };
+
+    setCards((currentCards) => [newCard, ...currentCards]);
+    handleClosePopup();
+  }
+
+  // Curtir e descurtir cartão
+  function handleCardLike(cardId) {
+    setCards((currentCards) =>
+      currentCards.map((card) =>
+        card._id === cardId
+          ? { ...card, isLiked: !card.isLiked }
+          : card
+      )
+    );
+  }
+
+  // Abrir confirmação de exclusão
+  function handleOpenDeletePopup(card) {
+    setSelectedCard(card);
+
+    handleOpenPopup({
+      title: "Tem certeza?",
+      children: (
+        <RemoveCard
+          onConfirm={() => handleDeleteCard(card._id)}
+          onClose={handleClosePopup}
+        />
+      ),
+    });
+  }
+
+  // Excluir cartão
+  function handleDeleteCard(cardId) {
+    setCards((currentCards) =>
+      currentCards.filter((card) => card._id !== cardId)
+    );
+
+    handleClosePopup();
+  }
+
+  // Abrir imagem ampliada
+  function handleCardClick(card) {
+    setSelectedImage(card);
+  }
+
+  // Configuração dos pop-ups
   const newCardPopup = {
     title: "Novo cartão",
-    children: <NewCard />,
+    children: <NewCard onAddCard={handleAddCard} />,
   };
 
   const editProfilePopup = {
     title: "Editar perfil",
-    children: <EditProfile />,
+    children: (
+      <EditProfile
+        currentUser={currentUser}
+        onUpdateUser={handleUpdateUser}
+      />
+    ),
   };
 
   const editAvatarPopup = {
     title: "Alterar foto de perfil",
-    children: <EditAvatar />,
+    children: (
+      <EditAvatar onUpdateAvatar={handleUpdateAvatar} />
+    ),
   };
-
-  // Abre o pop-up escolhido
-  function handleOpenPopup(popup) {
-    setPopup(popup);
-  }
-
-  // Fecha o pop-up
-  function handleClosePopup() {
-    setPopup(null);
-  }
-
-  const cards = [
-  {
-    _id: "1",
-    name: "Vale do Yosemite",
-    link: "https://images.unsplash.com/photo-1",
-    isLiked: false,
-  },
-  {
-    _id: "2",
-    name: "Lago Louise",
-    link: "https://images.unsplash.com/photo-2",
-    isLiked: true,
-  },
-];
-
 
   return (
     <main className="content">
       <section className="profile page__section">
         <img
           className="profile__image"
-          src={avatarImage}
+          src={avatar}
           alt="Avatar"
           onClick={() => handleOpenPopup(editAvatarPopup)}
         />
 
         <div className="profile__info">
-          <h1 className="profile__title">Jacques Cousteau</h1>
+          <h1 className="profile__title">
+            {currentUser.name}
+          </h1>
 
           <button
             aria-label="Editar perfil"
@@ -72,7 +164,9 @@ function Main() {
             onClick={() => handleOpenPopup(editProfilePopup)}
           ></button>
 
-          <p className="profile__description">Explorador</p>
+          <p className="profile__description">
+            {currentUser.description}
+          </p>
         </div>
 
         <button
@@ -83,22 +177,35 @@ function Main() {
         ></button>
       </section>
 
-       <section className="cards page__section">
+      <section className="cards page__section">
         <ul className="cards__list">
           {cards.map((card) => (
-            <Card card={card} key={card._id} />
+            <Card
+              card={card}
+              key={card._id}
+              onCardLike={handleCardLike}
+              onCardDelete={handleOpenDeletePopup}
+              onCardClick={handleCardClick}
+            />
           ))}
         </ul>
       </section>
 
-      {/* Pop-up exibido quando um dos botões é clicado */}
       {popup && (
         <Popup
-          onClose={handleClosePopup}
           title={popup.title}
+          onClose={handleClosePopup}
         >
           {popup.children}
         </Popup>
+      )}
+
+      {selectedImage && (
+        <ImagePopup
+          name={selectedImage.name}
+          link={selectedImage.link}
+          onClose={handleClosePopup}
+        />
       )}
     </main>
   );
