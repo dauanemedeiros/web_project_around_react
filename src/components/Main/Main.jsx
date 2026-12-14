@@ -9,7 +9,6 @@ import RemoveCard from "../RemoveCard/RemoveCard";
 import avatarImage from "../../../images/avatar.jpg";
 
 function Main() {
-  // Dados do perfil
   const [currentUser, setCurrentUser] = useState({
     name: "Jacques Cousteau",
     description: "Explorador",
@@ -42,7 +41,6 @@ function Main() {
   // Controle dos pop-ups
   const [popup, setPopup] = useState(null);
   const [selectedCard, setSelectedCard] = useState(null);
-  const [selectedImage, setSelectedImage] = useState(null);
 
   // Abrir e fechar pop-ups
   function handleOpenPopup(popupData) {
@@ -52,7 +50,6 @@ function Main() {
   function handleClosePopup() {
     setPopup(null);
     setSelectedCard(null);
-    setSelectedImage(null);
   }
 
   // Atualizar perfil
@@ -116,7 +113,14 @@ function Main() {
 
   // Abrir imagem ampliada
   function handleCardClick(card) {
-    setSelectedImage(card);
+    handleOpenPopup({
+      children: (
+        <ImagePopup
+          name={card.name}
+          link={card.link}
+        />
+      ),
+    });
   }
 
   // Configuração dos pop-ups
@@ -198,14 +202,6 @@ function Main() {
         >
           {popup.children}
         </Popup>
-      )}
-
-      {selectedImage && (
-        <ImagePopup
-          name={selectedImage.name}
-          link={selectedImage.link}
-          onClose={handleClosePopup}
-        />
       )}
     </main>
   );
